@@ -154,10 +154,9 @@
             bindings = <&bootloader>;
         };
 
-        combo_reset_R {
-            key-positions = <4 14 18>;
-            bindings = <&bootloader>;
-        };
+        // 右手リセットコンボはビルド#32で廃止：コンボから呼ぶ &bootloader は
+        // キーの位置によらずセントラル（左半分）で実行されるため、右半分を起こせない。
+        // 右半分のブートローダーは、システム層の位置16の直接キーで行う。
 
         combo_studio_unlock {
             key-positions = <20 21 22 23>;
@@ -251,10 +250,12 @@
 
         // システム層（Space長押しとEnter長押しで数字・移動の両レイヤーが開いている間だけ、
         // conditional_layers の連動で開く。ビルド#30でコンボ方式から移行）
+        // 位置16は右半分をブートローダーに入れる直接キー（ビルド#32。コンボ経由では
+        // セントラルで実行されてしまうため、右半分は直接キーでないと起こせない）
         layer_system {
             bindings = <
                         &bt BT_SEL 4 &bt BT_CLR &bt BT_CLR_ALL &out OUT_TOG     &kp C_MUTE  &kp C_VOL_UP &trans     &kp C_BRI_UP
-&kp F1      &bt BT_SEL 0 &bt BT_SEL 1 &bt BT_SEL 2 &bt BT_SEL 3 &kp F6          &kp F7      &kp C_VOL_DN &trans     &kp C_BRI_DN &kp K_APP   &kp F12
+&kp F1      &bt BT_SEL 0 &bt BT_SEL 1 &bt BT_SEL 2 &bt BT_SEL 3 &kp F6          &kp F7      &kp C_VOL_DN &bootloader &kp C_BRI_DN &kp K_APP   &kp F12
             &kp F2      &kp F3      &kp F4      &kp F5                                      &kp F8      &kp F9      &kp F10     &kp F11
                                                 &trans      &trans              &trans      &trans
             >;
