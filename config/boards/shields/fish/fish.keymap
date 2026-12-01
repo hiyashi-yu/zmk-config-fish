@@ -55,7 +55,7 @@
             bindings = <&mo>, <&kp>;
         };
 
-        // なかぼね用：「へ」短押し＝へ、長押し＝へ専用レイヤー（6。数字層は条件付きで連動）
+        // なかぼね用：「へ」短押し＝へ、長押し＝へ専用レイヤー（6。数字層と同じ並びを持つ）
         ht_ng: hold_tap_ng {
             compatible = "zmk,behavior-hold-tap";
             #binding-cells = <2>;
@@ -118,12 +118,13 @@
     conditional_layers {
         compatible = "zmk,conditional-layers";
 
-        // 「へ」長押し専用レイヤー（6）が開いたら数字レイヤー（2）も開く。
-        // Space長押しでは 6 は開かないので、べ／ぺ は出ない。
-        he_then_math {
-            if-layers = <6>;
-            then-layer = <2>;
-        };
+        // ビルド#31：「へ」長押し（6）→数字レイヤー（2）の条件式（he_then_math）は廃止した。
+        // conditional_layers の then-layer は、条件がそろっていない間は &mo 等で開いても
+        // 即座に閉じられてしまう仕様（ZMK公式ドキュメント明記）のため、Space／P長押しの
+        // &mo 2 が打ち消され、英数で数字レイヤーが開かなかったのが原因。
+        // 数字レイヤー（2）は &mo で開くので、then-layer にはできない。
+        // 「へ」長押し中の数字・記号は、専用レイヤー（6）が数字レイヤーと同じ並びを
+        // 直接持つことで打てるようにした（layer_he を参照）。
 
         // 数字レイヤー（2）と移動レイヤー（3）が両方開いたらシステムレイヤー（4）も開く。
         // Space長押し（→2）とEnter長押し（→3）を両方押している間だけシステム層が開く。
@@ -208,7 +209,7 @@
 
         // レイヤー構成（ビルド#23で整理、#26で6を追加）：
         // 0 英数／1 かな／2 数字（共用）／3 移動（共用）／4 システム／5 Ctrl
-        // 6 へ長押し専用（べ・ぺ。開くと条件付きで2も開く）
+        // 6 へ長押し専用（べ・ぺ。数字層と同じ並びを持つ）
 
         layer_base {
             bindings = <
@@ -228,7 +229,7 @@
             >;
         };
 
-        // 数字レイヤー（英数・かな共用。Space長押しで開く。「へ」長押しは専用レイヤー6経由で条件付き連動）
+        // 数字レイヤー（英数・かな共用。Space長押しで開く。「へ」長押し中は専用レイヤー6が同じ並びを持つ）
         layer_math {
             bindings = <
                         &kp QMARK   &none       &none       &kp MINUS           &kp DOT     &kp N7      &kp N8      &kp N9
@@ -269,14 +270,15 @@
             >;
         };
 
-        // 「へ」長押し専用レイヤー（ビルド#26）：全て透過で、F＝べ／V＝ぺ のマクロだけ実体。
-        // 開いている間は conditional_layers で数字レイヤー（2）も開くため、
-        // 数字や記号は従来どおり数字レイヤーの割り当てで打てる。
+        // 「へ」長押し専用レイヤー（ビルド#26、#31で方式変更）：数字レイヤー（layer_math）と
+        // 同じ並びを直接持ち、F＝べ／V＝ぺ のマクロだけが差し替わっている。
+        // ビルド#31以前は conditional_layers（6→2）で数字レイヤーを連動させていたが、
+        // then-layer は条件不成立時に即閉じられる仕様のため &mo 2 と両立できず廃止した。
         layer_he {
             bindings = <
-                        &trans      &trans      &trans      &trans              &trans      &trans      &trans      &trans
-&trans      &trans      &trans      &trans      &macro_be   &trans              &trans      &trans      &trans      &trans      &trans      &trans
-            &trans      &trans      &trans      &macro_pe                                   &trans      &trans      &trans      &trans
+                        &kp QMARK   &none       &none       &kp MINUS           &kp DOT     &kp N7      &kp N8      &kp N9
+&kp ESC     &kp EXCL    &kp LC(S)   &kp LS(SPACE) &macro_be &kp PLUS            &kp N0      &kp N4      &kp N5      &kp N6      &kp LS(RET) &none
+            &kp LC(Z)   &kp LC(X)   &kp LC(C)   &macro_pe                                   &kp N1      &kp N2      &kp N3      &kp PAUSE_BREAK
                                                 &trans      &trans              &trans      &trans
             >;
         };
