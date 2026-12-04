@@ -213,7 +213,7 @@
         layer_base {
             bindings = <
                         &kp L       &kp U       &kp R       &kp F             &kp K       &kp BSPC    &kp W       &kp Y
-&kp Q       &kp E       &mt LGUI I  &mt LALT A  &mt LSHFT O &kp COMMA           &kp G       &mt RSHFT T &mt RALT N  &mt RGUI S  &kp H       &lt_hp 2 P
+&kp Q       &kp E       &mt LCTRL I  &mt LALT A  &mt LSHFT O &kp COMMA           &kp G       &mt RSHFT T &mt RALT N  &mt RCTRL S  &kp H       &lt_hp 2 P
             &kp Z       &kp X       &kp C       &kp V                                       &kp D       &kp M       &kp J       &kp B
                                                 &lt_hp 2 SPACE &lt_ngc 5 LCTRL        &kp TAB &lt_hp 3 RET
             >;
@@ -267,7 +267,7 @@
                         &kp LC(L)   &kp LC(U)   &kp LC(R)   &kp LC(F)           &kp LC(K)   &kp LC(BSPC) &kp LC(W)   &kp LC(Y)
 &kp LC(Q)   &kp LC(E)   &kp LC(I)   &kp LC(A)   &kp LC(O)   &kp LC(COMMA)       &kp LC(G)   &kp LC(T)    &kp LC(N)    &kp LC(S)   &kp LC(H)   &kp LC(P)
             &kp LC(Z)   &kp LC(X)   &kp LC(C)   &kp LC(V)                                   &kp LC(D)   &kp LC(M)   &kp LC(J)   &kp LC(B)
-                                                &none       &trans              &none       &kp LC(SPACE)
+                                                &kp LGUI    &trans              &kp RGUI    &kp LC(SPACE)
             >;
         };
 
